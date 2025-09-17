@@ -2,40 +2,24 @@
 
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\UploadFilesController;
-use App\Http\Controllers\ConnectedFilesController;
-use App\Http\Controllers\CombineFilesController;
-use App\Http\Controllers\DataSourcesController;
-use App\Http\Controllers\SyncScheduleController;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AIGenerationController;
 use App\Http\Controllers\AuthController;
-
 use App\Http\Controllers\ProfileController;
 
-// Welcome page (public)
+// Welcome page (public) - Updated for Page Master app
 Route::get('/', function () {
     return Inertia::render('Welcome');
 })->name('welcome');
 
 // Protected Routes (require authentication)
 Route::middleware(['auth'])->group(function () {
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    Route::get('/upload-files', [UploadFilesController::class, 'index']);
-    Route::post('/upload-files', [UploadFilesController::class, 'store']);
-    Route::delete('/upload-files/{id}', [UploadFilesController::class, 'destroy']);
-    Route::get('/test-upload', function() {
-        $files = \App\Models\UploadedFile::all();
-        return response()->json($files);
-    });
-    Route::get('/connected-files', [ConnectedFilesController::class, 'index']);
-    Route::post('/connected-files/{fileId}/connect', [ConnectedFilesController::class, 'connectFile']);
-    Route::post('/connected-files/{fileId}/disconnect', [ConnectedFilesController::class, 'disconnectFile']);
-    Route::get('/combine-files', [CombineFilesController::class, 'index']);
-    Route::post('/combine-files', [CombineFilesController::class, 'combineFiles']);
-    Route::post('/combine-files/preview', [CombineFilesController::class, 'generateAIPreview']);
-    Route::post('/combine-files/{fileId}/regenerate-insights', [CombineFilesController::class, 'regenerateAIInsights']);
-    Route::get('/data-sources', [DataSourcesController::class, 'index']);
-    Route::get('/sync-schedule', [SyncScheduleController::class, 'index']);
+    // Admin Dashboard Routes
+    Route::get('/admin', [AdminController::class, 'index'])->name('admin.dashboard');
+    Route::get('/admin/ai-generation', [AdminController::class, 'aiGeneration'])->name('admin.ai-generation');
+    Route::get('/admin/api-testing', [AdminController::class, 'apiTesting'])->name('admin.api-testing');
+    Route::get('/admin/users', [AdminController::class, 'users'])->name('admin.users');
+    Route::get('/admin/analytics', [AdminController::class, 'analytics'])->name('admin.analytics');
 
     // Profile Routes
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
@@ -53,31 +37,19 @@ Route::middleware(['guest'])->group(function () {
 
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// AI Analysis Routes (protected)
+// AI Generation API Routes (protected)
 Route::middleware(['auth'])->group(function () {
-    Route::post('/ai/analyze-file/{fileId}', [ConnectedFilesController::class, 'analyzeFileWithAI']);
-    Route::post('/ai/analyze-file/current', [DashboardController::class, 'regenerateAIInsights']);
-    Route::get('/ai/widget-insights/{widgetId}', [ConnectedFilesController::class, 'getWidgetInsights']);
+    // Core AI Generation Endpoints
+    Route::post('/api/ai/generate-stages', [AIGenerationController::class, 'generateStages']);
+    Route::post('/api/ai/generate-stage-details', [AIGenerationController::class, 'generateStageDetails']);
+    Route::post('/api/ai/generate-todos', [AIGenerationController::class, 'generateTodos']);
+    Route::post('/api/ai/generate-mindset-reminder', [AIGenerationController::class, 'generateMindsetReminder']);
+    Route::post('/api/ai/analyze-book', [AIGenerationController::class, 'analyzeBook']);
+    Route::post('/api/ai/regenerate-stage', [AIGenerationController::class, 'regenerateStage']);
 
-    // Dashboard Update Routes
-    Route::post('/dashboard/update-raw-data/current', [DashboardController::class, 'updateWithRawData']);
-
-
+    // Admin AI Statistics
+    Route::get('/api/admin/ai-stats', [AIGenerationController::class, 'getGenerationStats']);
 });
-
-    // Widget Selection Routes (protected)
-    Route::get('/widget-selection', [App\Http\Controllers\WidgetSelectionController::class, 'index'])->name('widget-selection');
-    Route::get('/widget-selection/widgets/{fileId}', [App\Http\Controllers\WidgetSelectionController::class, 'getWidgetsForFile'])->name('widget-selection.widgets');
-    Route::post('/widget-selection/update', [App\Http\Controllers\WidgetSelectionController::class, 'updateWidgetSelection'])->name('widget-selection.update');
-    Route::post('/widget-selection/connect/{fileId}', [App\Http\Controllers\WidgetSelectionController::class, 'connectFile'])->name('widget-selection.connect');
-    Route::delete('/widget-selection/remove-widget/{widgetId}', [App\Http\Controllers\WidgetSelectionController::class, 'removeWidget'])->name('widget-selection.remove-widget');
-    Route::post('/ai/create-widget', [App\Http\Controllers\WidgetSelectionController::class, 'createAIWidget'])->name('ai.create-widget');
-    Route::post('/widget-selection/create-manual-widget', [App\Http\Controllers\WidgetSelectionController::class, 'createManualWidget'])->name('widget-selection.create-manual-widget');
-    Route::get('/widget-selection/suggestions/{fileId}', [App\Http\Controllers\WidgetSelectionController::class, 'getWidgetSuggestions'])->name('widget-selection.suggestions');
-    Route::get('/widget-selection/function-options/{fileId}', [App\Http\Controllers\WidgetSelectionController::class, 'getWidgetFunctionOptions'])->name('widget-selection.function-options');
-
-    // Widget Creation Routes
-    Route::get('/create-widget/{fileId}/{widgetType}', [App\Http\Controllers\CreateWidgetController::class, 'index'])->name('create-widget');
 
 // Privacy Policy Route (public)
 Route::get('/privacy-policy', function () {

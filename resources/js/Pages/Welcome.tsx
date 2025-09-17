@@ -1,7 +1,7 @@
 import type React from "react"
 import { Head, Link } from '@inertiajs/react'
 import { Button } from "@/components/ui/button"
-import { Settings, ShieldCheck, Package, Puzzle, Upload, BarChart3, Calculator, Brain, Building2, ShoppingCart, Factory, GraduationCap, Heart, FileSpreadsheet, ArrowRight, Users, TrendingUp, Lock, Target, Wrench, Sparkles } from "lucide-react"
+import { BookOpen, Brain, Users, Target, Zap, TrendingUp, ArrowRight, Lock, CheckCircle, Sparkles, Star, Globe, Shield } from "lucide-react"
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer"
 import { DemoRequestModal } from "@/components/ui/demo-request-modal"
 import { useState } from "react"
@@ -19,29 +19,23 @@ export default function WelcomePage() {
 
   return (
     <>
-      <Head title="Xcel Dashboard - Turn Any Excel File into a Beautiful Dashboard" />
+      <Head title="Page Master - AI-Powered Reading Companion" />
       <div className="bg-white p-4">
-        <div className="min-h-screen bg-gradient-to-br from-purple-50 to-blue-50 rounded-lg">
+        <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg">
           {/* Header */}
           <header className="w-full px-6 py-4">
             <div className="max-w-7xl mx-auto">
               <div className="bg-white rounded-lg px-6 py-3 shadow-sm border border-gray-100/50 flex items-center justify-between">
                 <div className="flex items-center space-x-2.5">
                   <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
-                    <span className="text-white font-bold text-lg">X</span>
+                    <BookOpen className="w-5 h-5 text-white" />
                   </div>
-                  <span className="text-lg font-semibold text-gray-900">Xcel Dashboard</span>
+                  <span className="text-lg font-semibold text-gray-900">Page Master</span>
                 </div>
 
                 <nav className="hidden md:flex items-center space-x-8">
                   <Link href="#features" className="text-gray-600 hover:text-gray-900 transition-colors text-sm font-medium">
                     Features
-                  </Link>
-                  <Link href="#industries" className="text-gray-600 hover:text-gray-900 transition-colors text-sm font-medium">
-                    Industries
-                  </Link>
-                  <Link href="#testimonials" className="text-gray-600 hover:text-gray-900 transition-colors text-sm font-medium">
-                    Testimonials
                   </Link>
                   <Link href="#how-it-works" className="text-gray-600 hover:text-gray-900 transition-colors text-sm font-medium">
                     How It Works
@@ -73,13 +67,13 @@ export default function WelcomePage() {
               <h1 className={`text-4xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight transition-all duration-700 delay-200 ${
                 heroRef.hasTriggered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}>
-                Turn Any Excel File into a Beautiful Dashboard in Minutes — No Code Required
+                Master Any Book with AI-Powered Learning Stages
               </h1>
 
               <p className={`text-lg md:text-xl text-gray-600 mb-12 max-w-2xl mx-auto transition-all duration-700 delay-400 ${
                 heroRef.hasTriggered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}>
-                Whether you're tracking sales, managing inventory, reviewing performance, or organizing project metrics — Xcel Dashboard transforms your Excel files into interactive dashboards that save time, boost clarity, and drive smarter decisions.
+                Transform your reading experience with AI-generated learning stages, actionable todos, and personalized mindset reminders. Page Master breaks down any book into manageable, progressive stages that help you master the content step by step.
               </p>
 
               {/* Dashboard Mockup */}
@@ -91,7 +85,7 @@ export default function WelcomePage() {
               >
                 <img
                   src="/welcome/dashboard.png"
-                  alt="Xcel Dashboard Interface showing interactive data visualization"
+                  alt="Page Master Interface showing AI-powered learning stages"
                   width={1000}
                   height={600}
                   className="mx-auto rounded-2xl shadow-2xl"
@@ -106,8 +100,8 @@ export default function WelcomePage() {
                 }`}
               >
                 <Link href="/login">
-                  <Button size="lg" className="bg-slate-800 hover:bg-slate-700 text-white px-8 py-3 transition-transform hover:scale-105">
-                    Try Xcel Dashboard Now
+                  <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 transition-transform hover:scale-105">
+                    Start Reading with Page Master
                   </Button>
                 </Link>
                 <Button
@@ -135,20 +129,20 @@ export default function WelcomePage() {
                 featuresRef.hasTriggered ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
               }`}>
                 <p className="text-sm font-semibold text-gray-700 mb-2 flex items-center">
-                  <span className="w-2 h-2 bg-gray-700 rounded-full mr-2" />
-                  What You Can Do
+                  <span className="w-2 h-2 bg-blue-600 rounded-full mr-2" />
+                  AI-Powered Learning
                 </p>
                 <h2 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
-                  Built for Teams, Trusted by Everyone
+                  Transform Reading into Mastery
                 </h2>
               </div>
               <div className={`md:w-1/2 flex flex-col items-start md:items-end text-left md:text-right transition-all duration-700 delay-400 ${
                 featuresRef.hasTriggered ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'
               }`}>
                 <p className="text-lg text-gray-600 mb-6 max-w-md">
-                  Simply drag & drop your Excel files and watch them transform into beautiful, interactive dashboards. No coding required, no learning curve.
+                  Our AI analyzes any book and creates personalized learning stages, actionable todos, and motivational reminders to help you master the content.
                 </p>
-                <Button className="bg-slate-800 hover:bg-slate-700 text-white px-6 py-2.5 rounded-full flex items-center gap-2 transition-transform hover:scale-105">
+                <Button className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-full flex items-center gap-2 transition-transform hover:scale-105">
                   Learn More <ArrowRight className="w-4 h-4" />
                 </Button>
               </div>
@@ -161,13 +155,13 @@ export default function WelcomePage() {
               }`}>
                 <div className="p-6">
                   <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mb-4">
-                    <Upload className="w-6 h-6 text-blue-600" />
+                    <BookOpen className="w-6 h-6 text-blue-600" />
                   </div>
                   <h3 className="text-xl font-bold text-gray-900 mb-2">
-                    Upload Excel Files
+                    Add Any Book
                   </h3>
                   <p className="text-gray-600 text-base">
-                    Simply drag & drop your .xlsx or .csv file. Xcel reads your data instantly — no formulas, no coding.
+                    Simply add any book title and description. Our AI analyzes the content and creates a personalized learning path tailored to your goals.
                   </p>
                 </div>
               </div>
@@ -178,13 +172,13 @@ export default function WelcomePage() {
               }`}>
                 <div className="p-6">
                   <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mb-4">
-                    <BarChart3 className="w-6 h-6 text-green-600" />
+                    <Brain className="w-6 h-6 text-green-600" />
                   </div>
                   <h3 className="text-xl font-bold text-gray-900 mb-2">
-                    Generate Real-Time Dashboards
+                    AI-Generated Learning Stages
                   </h3>
                   <p className="text-gray-600 text-base">
-                    See your data come to life through charts, graphs, scorecards, and tables. Choose from pre-built templates or build your own view.
+                    Our AI breaks down any book into progressive learning stages, each building upon the previous one to help you master the content systematically.
                   </p>
                 </div>
               </div>
@@ -198,13 +192,13 @@ export default function WelcomePage() {
               }`}>
                 <div className="p-6">
                   <div className="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center mb-4">
-                    <Calculator className="w-6 h-6 text-purple-600" />
+                    <Target className="w-6 h-6 text-purple-600" />
                   </div>
                   <h3 className="text-xl font-bold text-gray-900 mb-2">
-                    Custom Metrics & Calculations
+                    Actionable Todos
                   </h3>
                   <p className="text-gray-600 text-base">
-                    Add your own formulas — like (Revenue - Cost) / Revenue — or define custom KPIs. Xcel lets you create dashboards that speak your language.
+                    Each stage comes with practical, actionable todos that help you apply what you learn. Complete tasks to unlock the next stage and track your progress.
                   </p>
                 </div>
               </div>
@@ -215,108 +209,19 @@ export default function WelcomePage() {
               }`}>
                 <div className="p-6">
                   <div className="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center mb-4">
-                    <Brain className="w-6 h-6 text-orange-600" />
+                    <Sparkles className="w-6 h-6 text-orange-600" />
                   </div>
                   <h3 className="text-xl font-bold text-gray-900 mb-2">
-                    AI Insights (Beta)
+                    Personalized Mindset Reminders
                   </h3>
                   <p className="text-gray-600 text-base">
-                    Let our AI detect trends, anomalies, and give you tailored insights based on your data type, industry, and business goals.
+                    Get motivational reminders and encouragement tailored to your learning journey. Stay motivated and focused as you progress through each stage.
                   </p>
                 </div>
               </div>
             </div>
           </section>
 
-                    {/* Industry Use Cases Section */}
-          <section
-            id="industries"
-            ref={industryRef.ref}
-            className={`container mx-auto px-4 py-12 md:py-20 transition-all duration-1000 ease-out ${
-              industryRef.hasTriggered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-            }`}
-          >
-            <div className={`text-center mb-12 transition-all duration-700 delay-200 ${
-              industryRef.hasTriggered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-            }`}>
-              <p className="text-sm font-semibold text-gray-700 mb-2 flex items-center justify-center">
-                <span className="w-2 h-2 bg-gray-700 rounded-full mr-2" />
-                Designed for Any Use Case
-              </p>
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-8 leading-tight">Industry Solutions</h2>
-              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                From recruiting to retail, healthcare to manufacturing — Xcel Dashboard adapts to your industry and workflow.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {/* Industry Card 1 */}
-              <div className={`bg-white rounded-xl shadow-lg p-6 border border-gray-100/50 transition-all duration-700 delay-300 hover:shadow-xl hover:scale-105 ${
-                industryRef.hasTriggered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-              }`}>
-                <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mb-4">
-                  <Users className="w-6 h-6 text-blue-600" />
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">Recruiting</h3>
-                <p className="text-gray-600 text-sm">Commission tracking, placement success rate, recruiter performance</p>
-              </div>
-
-              {/* Industry Card 2 */}
-              <div className={`bg-white rounded-xl shadow-lg p-6 border border-gray-100/50 transition-all duration-700 delay-400 hover:shadow-xl hover:scale-105 ${
-                industryRef.hasTriggered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-              }`}>
-                <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mb-4">
-                  <ShoppingCart className="w-6 h-6 text-green-600" />
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">Retail</h3>
-                <p className="text-gray-600 text-sm">Inventory movement, top products, sales by region</p>
-              </div>
-
-              {/* Industry Card 3 */}
-              <div className={`bg-white rounded-xl shadow-lg p-6 border border-gray-100/50 transition-all duration-700 delay-500 hover:shadow-xl hover:scale-105 ${
-                industryRef.hasTriggered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-              }`}>
-                <div className="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center mb-4">
-                  <Building2 className="w-6 h-6 text-purple-600" />
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">Operations</h3>
-                <p className="text-gray-600 text-sm">Vendor performance, logistics KPIs, process tracking</p>
-              </div>
-
-              {/* Industry Card 4 */}
-              <div className={`bg-white rounded-xl shadow-lg p-6 border border-gray-100/50 transition-all duration-700 delay-600 hover:shadow-xl hover:scale-105 ${
-                industryRef.hasTriggered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-              }`}>
-                <div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center mb-4">
-                  <Heart className="w-6 h-6 text-red-600" />
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">Healthcare</h3>
-                <p className="text-gray-600 text-sm">Patient throughput, equipment usage, staffing dashboards</p>
-              </div>
-
-              {/* Industry Card 5 */}
-              <div className={`bg-white rounded-xl shadow-lg p-6 border border-gray-100/50 transition-all duration-700 delay-700 hover:shadow-xl hover:scale-105 ${
-                industryRef.hasTriggered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-              }`}>
-                <div className="w-12 h-12 rounded-full bg-yellow-100 flex items-center justify-center mb-4">
-                  <GraduationCap className="w-6 h-6 text-yellow-600" />
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">Education</h3>
-                <p className="text-gray-600 text-sm">Student performance, attendance trends, curriculum tracking</p>
-              </div>
-
-              {/* Industry Card 6 */}
-              <div className={`bg-white rounded-xl shadow-lg p-6 border border-gray-100/50 transition-all duration-700 delay-800 hover:shadow-xl hover:scale-105 ${
-                industryRef.hasTriggered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-              }`}>
-                <div className="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center mb-4">
-                  <Factory className="w-6 h-6 text-orange-600" />
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">Manufacturing</h3>
-                <p className="text-gray-600 text-sm">Production targets, QC metrics, downtime reports</p>
-              </div>
-            </div>
-          </section>
 
                     {/* Testimonials Section */}
           <section
@@ -329,11 +234,11 @@ export default function WelcomePage() {
             <div className={`transition-all duration-700 delay-200 ${
               testimonialsRef.hasTriggered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
             }`}>
-              <p className="text-sm font-semibold text-gray-700 mb-2">Trusted by Teams</p>
+              <p className="text-sm font-semibold text-gray-700 mb-2">Trusted by Readers</p>
               <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 leading-tight">
                 What our users are saying
               </h2>
-              <p className="text-lg text-gray-600 mb-12">From analysts to managers, founders to ops teams</p>
+              <p className="text-lg text-gray-600 mb-12">From students to professionals, book lovers to lifelong learners</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -342,14 +247,14 @@ export default function WelcomePage() {
                 testimonialsRef.hasTriggered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}>
                 <div className="mb-4">
-                  <span className="font-bold text-gray-900">HumanContact</span>
+                  <span className="font-bold text-gray-900">Learning Enthusiast</span>
                 </div>
                 <p className="text-gray-700 text-sm mb-6 flex-grow">
-                  &quot;Xcel Dashboard transformed our reporting process completely. We went from spending hours on manual reports to having beautiful, interactive dashboards in minutes. The team loves how easy it is to share insights.&quot;
+                  &quot;Page Master completely changed how I approach reading. The AI-generated stages break down complex books into manageable chunks, and the todos help me actually apply what I learn. I've never retained information this well!&quot;
                 </p>
                 <div className="mt-auto">
-                  <p className="font-semibold text-gray-900">Kristina</p>
-                  <p className="text-gray-600 text-sm">Operations Manager</p>
+                  <p className="font-semibold text-gray-900">Sarah</p>
+                  <p className="text-gray-600 text-sm">Business Analyst</p>
                 </div>
               </div>
 
@@ -358,14 +263,14 @@ export default function WelcomePage() {
                 testimonialsRef.hasTriggered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}>
                 <div className="mb-4">
-                  <span className="font-bold text-gray-900">Jonex Solutions</span>
+                  <span className="font-bold text-gray-900">Book Club Leader</span>
                 </div>
                 <p className="text-gray-700 text-sm mb-6 flex-grow">
-                  &quot;The real-time data visualization capabilities are incredible. Our clients can now see their performance metrics instantly, and the AI insights help us identify opportunities we would have missed before.&quot;
+                  &quot;The mindset reminders are game-changing! They keep me motivated throughout my reading journey. The AI really understands how to break down complex topics into digestible stages that build on each other.&quot;
                 </p>
                 <div className="mt-auto">
-                  <p className="font-semibold text-gray-900">Alexander</p>
-                  <p className="text-gray-600 text-sm">Data Analyst</p>
+                  <p className="font-semibold text-gray-900">Michael</p>
+                  <p className="text-gray-600 text-sm">Marketing Director</p>
                 </div>
               </div>
 
@@ -374,14 +279,14 @@ export default function WelcomePage() {
                 testimonialsRef.hasTriggered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}>
                 <div className="mb-4">
-                  <span className="font-bold text-gray-900">Sempre Studios</span>
+                  <span className="font-bold text-gray-900">Lifelong Learner</span>
                 </div>
                 <p className="text-gray-700 text-sm mb-6 flex-grow">
-                  &quot;As a creative agency, we needed a way to present data beautifully to our clients. Xcel Dashboard lets us create stunning visualizations that match our brand aesthetic while delivering powerful insights.&quot;
+                  &quot;I've read hundreds of books, but Page Master is the first tool that actually helps me implement what I learn. The actionable todos and progress tracking make me feel like I'm truly mastering each book, not just reading it.&quot;
                 </p>
                 <div className="mt-auto">
-                  <p className="font-semibold text-gray-900">Shannon</p>
-                  <p className="text-gray-600 text-sm">Creative Director</p>
+                  <p className="font-semibold text-gray-900">Emma</p>
+                  <p className="text-gray-600 text-sm">Entrepreneur</p>
                 </div>
               </div>
             </div>
@@ -400,10 +305,10 @@ export default function WelcomePage() {
             }`}>How It Works</p>
             <h2 className={`text-4xl md:text-5xl font-bold text-gray-900 mb-4 leading-tight transition-all duration-700 delay-400 ${
               howItWorksRef.hasTriggered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-            }`}>Simple 4-Step Process</h2>
+            }`}>Simple 4-Step Learning Process</h2>
             <p className={`text-lg text-gray-600 mb-12 transition-all duration-700 delay-600 ${
               howItWorksRef.hasTriggered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-            }`}>Get started in minutes, not hours</p>
+            }`}>Transform any book into a structured learning journey</p>
 
             <div className={`flex flex-col md:flex-row items-start gap-12 transition-all duration-700 delay-800 ${
               howItWorksRef.hasTriggered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
@@ -415,33 +320,33 @@ export default function WelcomePage() {
                 <div className="bg-white rounded-lg p-6 border border-gray-100/50">
                   <h3 className="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
                     <div className="w-8 h-8 rounded-full bg-blue-500 text-white flex items-center justify-center text-sm font-bold">1</div>
-                    Upload Your Excel File
+                    Add Your Book
                   </h3>
-                  <p className="text-gray-600 text-sm">Drag & drop your .xlsx or .csv file</p>
+                  <p className="text-gray-600 text-sm">Simply add the book title and description to get started</p>
                 </div>
 
                 <div className="bg-white rounded-lg p-6 border border-gray-100/50">
                   <h3 className="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
                     <div className="w-8 h-8 rounded-full bg-green-500 text-white flex items-center justify-center text-sm font-bold">2</div>
-                    Choose a Template
+                    AI Generates Learning Stages
                   </h3>
-                  <p className="text-gray-600 text-sm">Select from pre-built templates or start from scratch</p>
+                  <p className="text-gray-600 text-sm">Our AI analyzes the book and creates progressive learning stages</p>
                 </div>
 
                 <div className="bg-white rounded-lg p-6 border border-gray-100/50">
                   <h3 className="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
                     <div className="w-8 h-8 rounded-full bg-purple-500 text-white flex items-center justify-center text-sm font-bold">3</div>
-                    Customize & Configure
+                    Complete Actionable Todos
                   </h3>
-                  <p className="text-gray-600 text-sm">Add charts, filters, and custom calculations</p>
+                  <p className="text-gray-600 text-sm">Work through practical tasks and unlock the next stage</p>
                 </div>
 
                 <div className="bg-white rounded-lg p-6 border border-gray-100/50">
                   <h3 className="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
                     <div className="w-8 h-8 rounded-full bg-orange-500 text-white flex items-center justify-center text-sm font-bold">4</div>
-                    Share & Collaborate
+                    Master the Content
                   </h3>
-                  <p className="text-gray-600 text-sm">Get instant, shareable insights with your team</p>
+                  <p className="text-gray-600 text-sm">Track your progress and truly understand what you read</p>
                 </div>
               </div>
 
@@ -451,39 +356,40 @@ export default function WelcomePage() {
               }`}>
                 <div className="bg-white rounded-lg p-6 border border-gray-100/50">
                   <h3 className="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                    <Lock className="w-5 h-5" />
-                    Secure & Shareable
+                    <Shield className="w-5 h-5" />
+                    Secure & Private
                   </h3>
                   <ul className="text-gray-600 text-sm space-y-2">
-                    <li>• Password-protected dashboards</li>
-                    <li>• Encrypted file handling</li>
-                    <li>• Private link sharing</li>
-                    <li>• Team-based access permissions</li>
+                    <li>• Your reading data stays private</li>
+                    <li>• Secure cloud storage</li>
+                    <li>• Progress tracking across devices</li>
+                    <li>• Export your insights anytime</li>
                   </ul>
                 </div>
 
                 <div className="bg-white rounded-lg p-6 border border-gray-100/50">
                   <h3 className="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                    <Target className="w-5 h-5" />
-                    Ideal For
+                    <Users className="w-5 h-5" />
+                    Perfect For
                   </h3>
                   <ul className="text-gray-600 text-sm space-y-2">
-                    <li>• Analysts tired of rebuilding PowerPoint reports</li>
-                    <li>• Managers needing weekly updates from spreadsheets</li>
-                    <li>• Founders and ops teams who live in Excel</li>
-                    <li>• Anyone who wants clarity without complexity</li>
+                    <li>• Students tackling complex textbooks</li>
+                    <li>• Professionals reading business books</li>
+                    <li>• Book clubs and study groups</li>
+                    <li>• Anyone who wants to truly master what they read</li>
                   </ul>
                 </div>
 
                 <div className="bg-white rounded-lg p-6 border border-gray-100/50">
                   <h3 className="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                    <Wrench className="w-5 h-5" />
-                    Coming Soon
+                    <Zap className="w-5 h-5" />
+                    AI-Powered Features
                   </h3>
                   <ul className="text-gray-600 text-sm space-y-2">
-                    <li>• Live integrations with Google Sheets, OneDrive, and Dropbox</li>
-                    <li>• Scheduled email reports</li>
-                    <li>• Multi-file blending and joins</li>
+                    <li>• Personalized learning stages for any book</li>
+                    <li>• Smart todo generation based on content</li>
+                    <li>• Motivational reminders tailored to your progress</li>
+                    <li>• Adaptive difficulty based on your performance</li>
                   </ul>
                 </div>
               </div>
@@ -499,23 +405,23 @@ export default function WelcomePage() {
           >
             <p className={`text-sm font-semibold text-gray-700 mb-2 transition-all duration-700 delay-200 ${
               getStartedRef.hasTriggered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-            }`}>Get Started Free</p>
+            }`}>Start Your Learning Journey</p>
             <h2 className={`text-4xl md:text-5xl font-bold text-gray-900 mb-8 leading-tight transition-all duration-700 delay-400 ${
               getStartedRef.hasTriggered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
             }`}>
-              No tech setup. No learning curve.
+              Master any book with AI-powered learning.
             </h2>
             <p className={`text-lg text-gray-600 mb-8 max-w-2xl mx-auto transition-all duration-700 delay-600 ${
               getStartedRef.hasTriggered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
             }`}>
-              Just upload your Excel file and watch the magic happen.
+              Transform your reading into a structured learning experience that helps you truly understand and apply what you learn.
             </p>
             <div className={`transition-all duration-700 delay-800 ${
               getStartedRef.hasTriggered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
             }`}>
               <Link href="/login">
-                <Button size="lg" className="bg-slate-800 hover:bg-slate-700 text-white px-8 py-3 rounded-full">
-                  Try Xcel Dashboard Now
+                <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full">
+                  Start Reading with Page Master
                 </Button>
               </Link>
             </div>
@@ -524,7 +430,7 @@ export default function WelcomePage() {
             }`}>
               <img
                 src="/welcome/files.png"
-                alt="Blurred Dashboard Interface"
+                alt="Page Master Learning Interface"
                 width={800}
                 height={400}
                 className="mx-auto rounded-2xl shadow-2xl opacity-70"
@@ -550,12 +456,12 @@ export default function WelcomePage() {
               <div className="space-y-4">
                 <div className="flex items-center space-x-2">
                   <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
-                    <span className="text-white font-bold text-lg">X</span>
+                    <BookOpen className="w-5 h-5 text-white" />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900">Xcel Dashboard</h3>
+                  <h3 className="text-xl font-bold text-gray-900">Page Master</h3>
                 </div>
                 <p className="text-gray-600 text-sm leading-relaxed max-w-md">
-                  Xcel Dashboard empowers teams to transform raw Excel data into clear, compelling visualizations — making insights easier to share, understand, and act on.
+                  Page Master transforms your reading experience with AI-powered learning stages, actionable todos, and personalized reminders — helping you truly master any book you read.
                 </p>
               </div>
 
@@ -612,7 +518,7 @@ export default function WelcomePage() {
 
           {/* Bottom Section - Legal & Copyright */}
           <div className="border-t border-gray-200 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
-            <p className="text-sm text-gray-600">&copy; 2025 Xcel Dashboard. All rights reserved.</p>
+            <p className="text-sm text-gray-600">&copy; 2025 Page Master. All rights reserved.</p>
             <div className="flex space-x-6 mt-4 md:mt-0">
               <Link href="/privacy-policy" className="text-sm text-gray-600 hover:text-gray-900 transition-colors underline">
                 Privacy Policy

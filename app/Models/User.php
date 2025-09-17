@@ -62,5 +62,34 @@ class User extends Authenticatable
         return $this->hasManyThrough(FileWidgetConnection::class, UploadedFile::class);
     }
 
+    // Page Master app relationships
+    public function books()
+    {
+        return $this->hasMany(Book::class);
+    }
 
+    public function reflections()
+    {
+        return $this->hasMany(Reflection::class);
+    }
+
+    public function quotes()
+    {
+        return $this->hasMany(Quote::class);
+    }
+
+    public function readingProgress()
+    {
+        return $this->hasMany(ReadingProgress::class);
+    }
+
+    public function stageProgress()
+    {
+        return $this->hasMany(StageProgress::class);
+    }
+
+    public function aiRequests()
+    {
+        return $this->hasMany(AIRequest::class);
+    }
 }
